@@ -177,8 +177,8 @@ public partial class MineSweeperView : UserControl
             HorizontalContentAlignment = HA.Center,
             VerticalContentAlignment   = VA.Center,
             Content                 = tb,
-            Background              = new SolidColorBrush(Color.Parse("#B0C4D8")),  // 蓝灰色：未翻开
-            BorderBrush             = new SolidColorBrush(Color.Parse("#7090A8")),  // 深蓝灰边框
+            Background              = new SolidColorBrush(Color.Parse("#C8C8C8")),  // 中灰：未翻开
+            BorderBrush             = new SolidColorBrush(Color.Parse("#666666")),  // 深灰边框
         };
 
         // 把 Button 也注入 Cell
@@ -202,6 +202,9 @@ public partial class MineSweeperView : UserControl
     {
         if (_vm == null || sender is not Button btn) return;
         if (!_vm.CanInteract) return;
+
+        // ── 已翻开的格子：不响应任何操作 ──
+        if (btn.Tag is Cell { State: CellState.Revealed }) { e.Handled = true; return; }
 
         var props = e.GetCurrentPoint(null).Properties;
         var pointerType = e.Pointer.Type;
@@ -250,6 +253,9 @@ public partial class MineSweeperView : UserControl
 
         StopLongPressTimer();
 
+        // ── 已翻开的格子：忽略 ──
+        if (btn.Tag is Cell { State: CellState.Revealed }) { e.Handled = true; return; }
+
         // ── 短按（未触发长按）→ 翻开 ──
         if (!_longPressFired)
         {
@@ -272,6 +278,9 @@ public partial class MineSweeperView : UserControl
     {
         if (_vm == null || sender is not Button btn) return;
         if (!_vm.CanInteract) return;
+
+        // ── 已翻开的格子：不响应 ──
+        if (btn.Tag is Cell { State: CellState.Revealed }) { e.Handled = true; return; }
 
         // 如果已经通过长按处理过，跳过
         if (_longPressFired || _pressedButton == null)

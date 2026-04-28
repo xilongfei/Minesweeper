@@ -102,27 +102,33 @@ public partial class Cell : ObservableObject
     {
         if (Button == null) return;
 
-        // 设置背景色
+        bool isRevealed = State == CellState.Revealed;
+
+        // ── 背景色 ──────────────────────────────────────────────────────
         Button.Background = State switch
         {
-            CellState.Hidden                   => new SolidColorBrush(Color.Parse("#B0C4D8")), // 蓝灰色：未翻开
-            CellState.Flagged                  => new SolidColorBrush(Color.Parse("#FFB0B0")), // 粉红：已标记
-            CellState.Revealed when IsMine     => new SolidColorBrush(Color.Parse("#FF4444")), // 红色：踩雷
-            CellState.Revealed                 => new SolidColorBrush(Color.Parse("#F5F0E8")), // 米白：已翻开（明显不同）
-            _                                  => new SolidColorBrush(Color.Parse("#B0C4D8"))
+            CellState.Hidden               => new SolidColorBrush(Color.Parse("#C8C8C8")), // 中灰：未翻开，凸起感
+            CellState.Flagged              => new SolidColorBrush(Color.Parse("#FFB0B0")), // 粉红：已标记
+            CellState.Revealed when IsMine => new SolidColorBrush(Color.Parse("#CC2222")), // 深红：踩雷
+            CellState.Revealed             => new SolidColorBrush(Color.Parse("#E0E0E0")), // 浅灰：已翻开，凹陷感
+            _                              => new SolidColorBrush(Color.Parse("#C8C8C8"))
         };
 
-        // 设置边框颜色，进一步增强区分度
+        // ── 边框颜色 ─────────────────────────────────────────────────────
         Button.BorderBrush = State switch
         {
-            CellState.Hidden   => new SolidColorBrush(Color.Parse("#7090A8")), // 较深蓝灰边框，凸出感
+            CellState.Hidden   => new SolidColorBrush(Color.Parse("#666666")), // 深灰边框，凸出感
             CellState.Flagged  => new SolidColorBrush(Color.Parse("#DD7070")),
-            CellState.Revealed => new SolidColorBrush(Color.Parse("#C8BEA8")), // 浅棕边框，凹陷感
-            _                  => new SolidColorBrush(Color.Parse("#7090A8"))
+            CellState.Revealed => new SolidColorBrush(Color.Parse("#AAAAAA")), // 浅灰边框，凹陷感
+            _                  => new SolidColorBrush(Color.Parse("#666666"))
         };
 
-        // 翻开的格子不可交互，视觉上也要有所区别（不显示 hover 手型光标）
-        Button.Cursor = State == CellState.Revealed
+        // ── 不使用 IsEnabled=false（会触发 FluentTheme 禁用样式覆盖背景色）
+        // ── 点击拦截由 MineSweeperView 的事件处理中判断 State 完成 ────────
+        Button.IsEnabled = true;
+
+        // ── 光标 ─────────────────────────────────────────────────────────
+        Button.Cursor = isRevealed
             ? new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Arrow)
             : new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);
     }
@@ -139,16 +145,17 @@ public partial class Cell : ObservableObject
             _                                         => ""
         };
 
+        // 数字颜色：浅灰背景（#E0E0E0）上用暗色更协调
         TextBlock.Foreground = (State == CellState.Revealed && !IsMine && AdjacentMines > 0)
             ? AdjacentMines switch
             {
-                1 => new SolidColorBrush(Color.Parse("#0000DD")),
-                2 => new SolidColorBrush(Color.Parse("#007700")),
-                3 => new SolidColorBrush(Color.Parse("#DD0000")),
-                4 => new SolidColorBrush(Color.Parse("#000088")),
-                5 => new SolidColorBrush(Color.Parse("#880000")),
-                6 => new SolidColorBrush(Color.Parse("#007777")),
-                _ => new SolidColorBrush(Color.Parse("#222222")),
+                1 => new SolidColorBrush(Color.Parse("#1133CC")), // 深蓝
+                2 => new SolidColorBrush(Color.Parse("#117711")), // 深绿
+                3 => new SolidColorBrush(Color.Parse("#CC1111")), // 深红
+                4 => new SolidColorBrush(Color.Parse("#001188")), // 深藏蓝
+                5 => new SolidColorBrush(Color.Parse("#881111")), // 深酒红
+                6 => new SolidColorBrush(Color.Parse("#117777")), // 深青
+                _ => new SolidColorBrush(Color.Parse("#111111")), // 深灰
             }
             : Brushes.Black;
     }

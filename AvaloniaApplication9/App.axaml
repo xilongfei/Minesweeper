@@ -29,7 +29,7 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
-        <!-- 覆盖所有伪类状态，防止 Hover/Press 改颜色 -->
+        <!-- 覆盖所有伪类状态，防止 Hover/Press/Disabled 改颜色 -->
         <Style Selector="Button.cell-btn /template/ ContentPresenter">
             <Setter Property="Background" Value="Transparent"/>
         </Style>
@@ -40,6 +40,14 @@
         <Style Selector="Button.cell-btn:pressed /template/ ContentPresenter">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Opacity" Value="0.7"/>
+        </Style>
+        <!-- 禁用状态：保持原背景色和边框，仅降低透明度 -->
+        <Style Selector="Button.cell-btn:disabled">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="Button.cell-btn:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Opacity" Value="1"/>
         </Style>
     </Application.Styles>
 </Application>

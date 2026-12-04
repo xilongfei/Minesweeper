@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Minesweeper.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="using:Minesweeper.Views"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="700"
+        x:Class="Minesweeper.Views.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="💣 扫雷游戏 - Minesweeper"
+        Width="500" Height="650"
+        MinWidth="400" MinHeight="500">
+        <views:MainView />
+</Window>

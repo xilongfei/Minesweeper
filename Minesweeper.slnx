@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="Minesweeper.Android/Minesweeper.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Minesweeper.Browser/Minesweeper.Browser.csproj" />
+  <Project Path="Minesweeper.Desktop/Minesweeper.Desktop.csproj" />
+  <Project Path="Minesweeper.iOS/Minesweeper.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Minesweeper/Minesweeper.csproj" />
+</Solution>
